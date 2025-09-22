@@ -1,0 +1,109 @@
+/* Стили для страницы услуг */
+.breadcrumb-section {
+    padding: 100px 0 20px;
+    background-color: #f8f9fa;
+}
+
+.page-header {
+    padding: 40px 0;
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+}
+
+.page-header h1 {
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.page-header .lead {
+    font-size: 1.25rem;
+    color: #6c757d;
+}
+
+.service-categories {
+    padding: 40px 0;
+}
+
+.category-btn {
+    padding: 10px 20px;
+    border-width: 2px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover {
+    background-color: #3498db;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.service-section {
+    padding: 60px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.service-section:last-child {
+    border-bottom: none;
+}
+
+.service-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.service-list li {
+    padding: 8px 0;
+    padding-left: 30px;
+    position: relative;
+}
+
+.service-list li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #28a745;
+    font-weight: bold;
+}
+
+.cta-section {
+    margin: 60px 0;
+    padding: 60px 0;
+}
+
+/* Анимации для страницы услуг */
+.service-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.service-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .breadcrumb-section {
+        padding: 80px 0 15px;
+    }
+    
+    .page-header {
+        padding: 30px 0;
+        text-align: center;
+    }
+    
+    .service-section {
+        padding: 40px 0;
+        text-align: center;
+    }
+    
+    .service-list li {
+        text-align: left;
+    }
+    
+    .category-btn {
+        margin-bottom: 10px;
+        width: 100%;
+    }
+}

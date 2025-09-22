@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши работы - РемонтНовополоцк</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/work.css">
+</head>
+
+<body>
+    <!-- Навигация -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="https://img.icons8.com/dusk/64/000000/worker-male.png" alt="лого" class="me-2"
+                        style="width: 40px;">
+                    РемонтНовополоцк
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html"><i
+                                    class="bi bi-house me-1"></i>Главная</a></li>
+                        <li class="nav-item"><a class="nav-link" href="uslugi.html"><i
+                                    class="bi bi-tools me-1"></i>Услуги</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="#"><i
+                                    class="bi bi-images me-1"></i>Наши работы</a></li>
+                        <li class="nav-item"><a class="nav-link" href="price.html"><i
+                                    class="bi bi-currency-dollar me-1"></i>Цены</a></li>
+                        <li class="nav-item"><a class="nav-link" href="information.html"><i class="bi bi-person me-1"></i>О нас</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="reviews.html"><i class="bi bi-chat-dots me-1"></i>Отзывы</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="contacts.html"><i
+                                    class="bi bi-telephone me-1"></i>Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <section class="breadcrumb-section">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Наши работы</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h1>Наши работы</h1>
+                    <p class="lead">Примеры выполненных ремонтов в Новополоцке</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Фильтр работ -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h3 class="mb-4">Фильтр по типу работ</h3>
+                    <div class="filter-buttons">
+                        <button class="btn btn-outline-primary active" data-filter="all">Все работы</button>
+                        <button class="btn btn-outline-primary" data-filter="apartment">Ремонт квартир</button>
+                        <button class="btn btn-outline-primary" data-filter="bathroom">Ванные комнаты</button>
+                        <button class="btn btn-outline-primary" data-filter="kitchen">Кухни</button>
+                        <button class="btn btn-outline-primary" data-filter="office">Офисные помещения</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея работ -->
+    <main class="work-gallery container">
+        <div class="row grid">
+            <!-- Работа 1 -->
+            <div class="col-lg-4 col-md-6 grid-item apartment">
+                <div class="work-card">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Ремонт квартиры в Новополоцке" class="img-fluid">
+                        <div class="work-overlay">
+                            <div class="work-info">
+                                <h5>Квартира на ул. Молодежной</h5>
+                                <p>Полный ремонт 2-комнатной квартиры</p>
+                                <button class="btn btn-sm btn-light view-details" data-bs-toggle="modal"
+                                    data-bs-target="#workModal1">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Работа 2 -->
+            <div class="col-lg-4 col-md-6 grid-item bathroom">
+                <div class="work-card">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1631889992022-7cf37f3e7fcd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Ремонт ванной комнаты" class="img-fluid">
+                        <div class="work-overlay">
+                            <div class="work-info">
+                                <h5>Ванная комната</h5>
+                                <p>Капитальный ремонт с заменой сантехники</p>
+                                <button class="btn btn-sm btn-light view-details" data-bs-toggle="modal"
+                                    data-bs-target="#workModal2">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Работа 3 -->
+            <div class="col-lg-4 col-md-6 grid-item kitchen">
+                <div class="work-card">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1556020685-ae41abfc9365?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Ремонт кухни" class="img-fluid">
+                        <div class="work-overlay">
+                            <div class="work-info">
+                                <h5>Кухня в хрущевке</h5>
+                                <p>Модернизация кухонного пространства</p>
+                                <button class="btn btn-sm btn-light view-details" data-bs-toggle="modal"
+                                    data-bs-target="#workModal3">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Работа 4 -->
+            <div class="col-lg-4 col-md-6 grid-item office">
+                <div class="work-card">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Ремонт офиса" class="img-fluid">
+                        <div class="work-overlay">
+                            <div class="work-info">
+                                <h5>Офисный центр</h5>
+                                <p>Ремонт офиса площадью 150 м²</p>
+                                <button class="btn btn-sm btn-light view-details" data-bs-toggle="modal"
+                                    data-bs-target="#workModal4">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Работа 5 -->
+            <div class="col-lg-4 col-md-6 grid-item apartment">
+                <div class="work-card">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Косметический ремонт" class="img-fluid">
+                        <div class="work-overlay">
+                            <div class="work-info">
+                                <h5>Косметический ремонт</h5>
+                                <p>Обновление интерьера квартиры</p>
+                                <button class="btn btn-sm btn-light view-details" data-bs-toggle="modal"
+                                    data-bs-target="#workModal5">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Работа 6 -->
+            <div class="col-lg-4 col-md-6 grid-item bathroom">
+                <div class="work-card">
+                    <div class="work-image">
+                        <img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Современная ванная" class="img-fluid">
+                        <div class="work-overlay">
+                            <div class="work-info">
+                                <h5>Современная ванная</h5>
+                                <p>Ремонт с дизайнерским подходом</p>
+                                <button class="btn btn-sm btn-light view-details" data-bs-toggle="modal"
+                                    data-bs-target="#workModal6">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальные окна для деталей работ -->
+    <!-- Модальное окно 1 -->
+    <div class="modal fade" id="workModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Квартира на ул. Молодежной</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        alt="Ремонт квартиры" class="img-fluid mb-3">
+                    <h6>Детали проекта:</h6>
+                    <ul>
+                        <li>Площадь: 65 м²</li>
+                        <li>Срок выполнения: 45 дней</li>
+                        <li>Особенности: полная перепланировка, замена электропроводки, укладка ламината</li>
+                        <li>Стоимость: 12 500 руб.</li>
+                    </ul>
+                    <p>Квартира была полностью преобразована с современным дизайном и качественной отделкой.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно 2 -->
+    <div class="modal fade" id="workModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ванная комната</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1631889992022-7cf37f3e7fcd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        alt="Ремонт ванной" class="img-fluid mb-3">
+                    <h6>Детали проекта:</h6>
+                    <ul>
+                        <li>Площадь: 6 м²</li>
+                        <li>Срок выполнения: 14 дней</li>
+                        <li>Особенности: гидроизоляция, укладка плитки, установка новой сантехники</li>
+                        <li>Стоимость: 3 200 руб.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA секция -->
+    <section class="cta-section bg-primary text-white py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="mb-4">Хотите так же?</h2>
+                    <p class="lead mb-4">Оставьте заявку и мы сделаем качественный ремонт для вас</p>
+                    <a href="#contact" class="btn btn-light btn-lg">Оставить заявку</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h4 class="mb-4">Свяжитесь с нами</h4>
+                    <p class="mb-4">г. Новополоцк, ул. Строителей, 15<br>Телефон: +375 (29) 123-45-67<br>Email:
+                        info@remontnovopolotsk.by</p>
+
+                    <h4 class="mb-4">Мы в социальных сетях</h4>
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-facebook me-2"></i>Facebook</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i class="bi bi-vimeo me-2"></i>VK</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-instagram me-2"></i>Instagram</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-telegram me-2"></i>Telegram</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-whatsapp me-2"></i>WhatsApp</a>
+                    </div>
+                    <p class="mt-4 mb-0">&copy; 2023 РемонтНовополоцк. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <div class="scroll-top">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/work.js"></script>
+</body>
+
+</html>

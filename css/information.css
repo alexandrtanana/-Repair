@@ -1,0 +1,108 @@
+/* Стили для страницы "О нас" */
+
+/* Хлебные крошки */
+.breadcrumb-section {
+    background-color: #f8f9fa;
+    margin-top: 76px;
+}
+
+.breadcrumb {
+    margin-bottom: 0;
+}
+
+/* Заголовок страницы */
+.page-header {
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+/* Секция о компании */
+.about-company {
+    background: white;
+    border-radius: 15px;
+    padding: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Секция ценностей */
+.values-section .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+}
+
+.values-section .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Секция команды */
+.team-section .team-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.team-section .team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.team-section .team-card img {
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.team-section .team-card:hover img {
+    transform: scale(1.05);
+}
+
+.team-section .social-links a {
+    transition: color 0.3s ease;
+}
+
+.team-section .social-links a:hover {
+    color: #3498db !important;
+}
+
+/* CTA секция */
+.cta-section {
+    background: linear-gradient(rgba(52, 152, 219, 0.9), rgba(41, 128, 185, 0.9)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80') center/cover;
+    padding: 80px 0;
+}
+
+.cta-section .btn {
+    transition: all 0.3s ease;
+    border-radius: 50px;
+}
+
+.cta-section .btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .about-company {
+        padding: 25px;
+        text-align: center;
+    }
+    
+    .page-header {
+        padding: 30px 0;
+    }
+    
+    .values-section .card,
+    .team-section .team-card {
+        margin-bottom: 20px;
+    }
+    
+    .cta-section {
+        padding: 50px 0;
+    }
+    
+    .cta-section .btn {
+        width: 100%;
+    }
+}

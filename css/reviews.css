@@ -1,0 +1,167 @@
+/* Стили для страницы отзывов */
+
+/* Заголовок страницы */
+.page-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 120px 0 80px;
+    margin-top: 76px;
+    text-align: center;
+}
+
+/* Форма отзыва */
+.review-form .card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.rating-input .stars {
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.rating-input .stars i {
+    color: #ddd;
+    transition: color 0.2s;
+    margin-right: 5px;
+}
+
+.rating-input .stars i:hover,
+.rating-input .stars i.active {
+    color: #ffc107;
+}
+
+/* Карточка отзыва */
+.review-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 25px;
+    height: 100%;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.review-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 3px solid #3498db;
+}
+
+.review-meta {
+    flex-grow: 1;
+}
+
+.review-author {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.review-date {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.review-service {
+    background-color: #e8f4fd;
+    color: #3498db;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.review-rating {
+    color: #ffc107;
+    margin-bottom: 10px;
+}
+
+.review-text {
+    color: #34495e;
+    line-height: 1.6;
+}
+
+/* Фильтры отзывов */
+.review-filters {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.filter-btn.active {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .page-hero {
+        padding: 100px 0 60px;
+    }
+    
+    .review-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .review-avatar {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .review-filters .row > div {
+        text-align: center;
+    }
+    
+    .review-filters .btn-group {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .review-filters .btn-group .btn {
+        margin-bottom: 5px;
+    }
+}
+
+/* Скрытие элементов при пагинации */
+.review-item {
+    display: block;
+}
+
+/* Адаптивность для пагинации */
+@media (max-width: 576px) {
+    #pagination {
+        flex-wrap: wrap;
+    }
+    
+    #pagination .page-item {
+        margin-bottom: 5px;
+    }
+}
+
+/* Добавьте этот стиль для скрытия отзывов по умолчанию */
+.review-item {
+    display: none;
+}
+
+/* Остальные стили остаются без изменений */

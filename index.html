@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ремонтные услуги в Новополоцке</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        /* Навигация */
+        .navbar {
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+        
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            margin: 0 3px;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Герой секция */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            margin-top: 76px;
+            text-align: center;
+        }
+        
+        /* Основной контент */
+        .main {
+            padding-top: 30px;
+        }
+        
+        /* Секции с информацией */
+        .info-section {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 50px;
+            margin: 50px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .info-section:nth-child(even) {
+            background: linear-gradient(to left, #f8f9fa, #e9ecef);
+        }
+        
+        /* Карточки */
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        /* Футер */
+        .footer {
+            background: linear-gradient(to right, #2c3e50, #3498db);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer .btn {
+            transition: all 0.3s ease;
+        }
+        
+        .footer .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Карусель отзывов */
+        .testimonial-carousel {
+            padding: 40px 0;
+        }
+        
+        .testimonial-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 4px solid #3498db;
+        }
+        
+        /* Анимации */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .info-section {
+                padding: 25px;
+                text-align: center;
+            }
+            
+            .navbar-nav {
+                text-align: center;
+                padding-top: 10px;
+            }
+            
+            .footer .btn {
+                margin-bottom: 10px;
+                width: 100%;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+        }
+        
+        /* Кнопка наверх */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .scroll-top.active {
+            opacity: 1;
+        }
+        
+        .scroll-top:hover {
+            background: #2980b9;
+            transform: translateY(-5px);
+        }
+        
+        /* Стили для модального окна */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            border-bottom: none;
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        .order-btn {
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .order-btn:hover {
+            background: linear-gradient(90deg, #3498db 0%, #2c3e50 100%);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Навигация -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="https://img.icons8.com/dusk/64/000000/worker-male.png" alt="лого" class="me-2"
+                        style="width: 40px;">
+                    РемонтНовополоцк
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-house me-1"></i>Главная</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="uslugi.html" target="_blank"><i
+                                    class="bi bi-tools me-1"></i>Услуги</a></li>
+                        <li class="nav-item"><a class="nav-link" href="work.html"><i class="bi bi-images me-1"></i>Наши
+                                работы</a></li>
+                        <li class="nav-item"><a class="nav-link" href="price.html"><i
+                                    class="bi bi-currency-dollar me-1"></i>Цены</a></li>
+                        <li class="nav-item"><a class="nav-link" href="information.html"><i class="bi bi-person me-1"></i>О нас</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="reviews.html"><i class="bi bi-chat-dots me-1"></i>Отзывы</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="contacts.html"><i
+                                    class="bi bi-telephone me-1"></i>Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="animate__animated animate__fadeInDown">Качественный ремонт в Новополоцке</h1>
+                    <p class="lead animate__animated animate__fadeInUp">Профессиональные ремонтные услуги любой
+                        сложности. Работаем быстро, качественно и с гарантией!</p>
+                    <a href="#contact" class="btn btn-primary btn-lg mt-3 animate__animated animate__pulse animate__delay-1s" data-bs-toggle="modal" data-bs-target="#orderModal">
+                        Заказать ремонт
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main container">
+        <!-- Первая информационная секция -->
+        <section class="info-section row align-items-center my-5 fade-in">
+            <div class="col-md-6 order-2 order-md-1">
+                <h2 class="mb-4">Качественный ремонт квартир и домов</h2>
+                <p class="lead">Наша компания предлагает полный спектр ремонтных услуг в Новополоцке. Мы
+                    специализируемся на капитальном и косметическом ремонте, отделочных работах и перепланировке
+                    помещений. Наши мастера имеют многолетний опыт и используют только качественные материалы.</p>
+                <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#orderModal">Подробнее об услугах</button>
+            </div>
+            <div class="col-md-6 order-1 order-md-2 mb-4 mb-md-0">
+                <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Ремонт квартир" class="img-fluid rounded shadow">
+            </div>
+        </section>
+
+        <!-- Карточки услуг -->
+        <section class="card-section py-5 my-4">
+            <h2 class="text-center mb-5 fade-in">Наши услуги</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <div class="col fade-in">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="card-img-top" alt="Электрика">
+                        <div class="card-body">
+                            <h5 class="card-title">Электромонтажные работы</h5>
+                            <p class="card-text">Установка розеток, выключателей, монтаж электропроводки, замена щитков
+                                и многое другое.</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="#" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#orderModal">Заказать</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col fade-in">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1608111283397-eca8d033b5e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="card-img-top" alt="Сантехника">
+                        <div class="card-body">
+                            <h5 class="card-title">Сантехнические работы</h5>
+                            <p class="card-text">Установка и замена сантехники, прочистка засоров, монтаж систем
+                                водоснабжения и канализации.</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="#" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#orderModal">Заказать</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col fade-in">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1615529328331-f8917597711f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="card-img-top" alt="Отделка">
+                        <div class="card-body">
+                            <h5 class="card-title">Отделочные работы</h5>
+                            <p class="card-text">Штукатурка, шпаклевка, покраска, поклейка обоев, укладка плитки и
+                                другие отделочные работы.</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="#" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#orderModal">Заказать</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col fade-in">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="card-img-top" alt="Ремонт">
+                        <div class="card-body">
+                            <h5 class="card-title">Комплексный ремонт</h5>
+                            <p class="card-text">Полный цикл ремонтных работ под ключ - от разработки дизайна до
+                                финальной уборки помещения.</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="#" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#orderModal">Заказать</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Вторая информационная секция -->
+        <section class="info-section row align-items-center my-5 fade-in">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <img src="https://images.unsplash.com/photo-1617103996702-96ff29b1c467?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Гарантия качества" class="img-fluid rounded shadow">
+            </div>
+            <div class="col-md-6">
+                <h2 class="mb-4">Почему выбирают нас?</h2>
+                <p class="lead">Мы работаем на рынке ремонтных услуг Новополоцка более 10 лет. Наши преимущества:
+                    качественные материалы, опытные мастера, соблюдение сроков и гарантия на все виды работ. Мы
+                    предоставляем бесплатные консультации и расчет стоимости ремонта.</p>
+                <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#orderModal">Получить консультацию</button>
+            </div>
+        </section>
+
+        <!-- Карусель с отзывами -->
+        <section class="testimonial-carousel my-5 fade-in">
+            <h2 class="text-center mb-5">Отзывы наших клиентов</h2>
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="testimonial-item">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Отзыв"
+                                class="testimonial-img">
+                            <h5>Андрей Иванов</h5>
+                            <p>"Заказывал ремонт ванной комнаты. Сделали все качественно и в срок. Цена соответствует
+                                результату. Рекомендую!"</p>
+                            <div class="rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="testimonial-item">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Отзыв"
+                                class="testimonial-img">
+                            <h5>Ольга Петрова</h5>
+                            <p>"Делали комплексный ремонт в двухкомнатной квартире. Очень довольна результатом. Все
+                                работы выполнены аккуратно и профессионально."</p>
+                            <div class="rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="testimonial-item">
+                            <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="Отзыв"
+                                class="testimonial-img">
+                            <h5>Дмитрий Семенов</h5>
+                            <p>"Понадобилась срочная замена труб в квартире. Мастер приехал через час, все оперативно
+                                сделал. Спасибо за качественную работу!"</p>
+                            <div class="rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-half text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Предыдущий</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Следующий</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h4 class="mb-4">Свяжитесь с нами</h4>
+                    <p class="mb-4">г. Новополоцк, ул. Строителей, 15<br>Телефон: +375 (29) 123-45-67<br>Email:
+                        info@remontnovopolotsk.by</p>
+
+                    <h4 class="mb-4">Мы в социальных сетях</h4>
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-facebook me-2"></i>Facebook</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i class="bi bi-vimeo me-2"></i>VK</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-instagram me-2"></i>Instagram</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-telegram me-2"></i>Telegram</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-whatsapp me-2"></i>WhatsApp</a>
+                    </div>
+                    <p class="mt-4 mb-0">&copy; 2023 РемонтНовополоцк. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <div class="scroll-top">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <!-- Модальное окно заказа -->
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orderModalLabel">Заказать услугу</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="orderForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Ваше имя</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Телефон</label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email">
+                        </div>
+                        <div class="mb-3">
+                            <label for="service" class="form-label">Услуга</label>
+                            <select class="form-select" id="service">
+                                <option selected value="">Выберите услугу...</option>
+                                <option value="electrical">Электромонтажные работы</option>
+                                <option value="plumbing">Сантехнические работы</option>
+                                <option value="finishing">Отделочные работы</option>
+                                <option value="complex">Комплексный ремонт</option>
+                                <option value="consultation">Консультация</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Сообщение</label>
+                            <textarea class="form-control" id="message" rows="3" placeholder="Опишите вашу проблему или задайте вопрос"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button type="button" class="btn order-btn" onclick="submitOrder()">Отправить заявку</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Функция для отправки формы
+        function submitOrder() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            
+            if (!name || !phone) {
+                alert('Пожалуйста, заполните обязательные поля: имя и телефон');
+                return;
+            }
+            
+            // Здесь должен быть код для отправки данных на сервер
+            alert(`Спасибо, ${name}! Ваша заявка на ${service || 'услугу'} принята. Мы свяжемся с вами по номеру ${phone} в ближайшее время.`);
+            
+            // Закрываем модальное окно
+            const modal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
+            modal.hide();
+            
+            // Очищаем форму
+            document.getElementById('orderForm').reset();
+        }
+        
+        // Инициализация анимаций при скролле
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkFade);
+            checkFade(); // Проверяем при загрузке
+            
+            // Кнопка наверх
+            const scrollButton = document.querySelector('.scroll-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollButton.classList.add('active');
+                } else {
+                    scrollButton.classList.remove('active');
+                }
+            });
+            
+            scrollButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

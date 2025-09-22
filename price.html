@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цены - РемонтНовополоцк</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/price.css">
+</head>
+
+<body>
+    <!-- Навигация -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="https://img.icons8.com/dusk/64/000000/worker-male.png" alt="лого" class="me-2"
+                        style="width: 40px;">
+                    РемонтНовополоцк
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html"><i
+                                    class="bi bi-house me-1"></i>Главная</a></li>
+                        <li class="nav-item"><a class="nav-link" href="uslugi.html"><i
+                                    class="bi bi-tools me-1"></i>Услуги</a></li>
+                        <li class="nav-item"><a class="nav-link" href="work.html"><i class="bi bi-images me-1"></i>Наши
+                                работы</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="#"><i
+                                    class="bi bi-currency-dollar me-1"></i>Цены</a></li>
+                        <li class="nav-item"><a class="nav-link" href="information.html"><i class="bi bi-person me-1"></i>О нас</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="reviews.html"><i class="bi bi-chat-dots me-1"></i>Отзывы</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="contacts.html"><i
+                                    class="bi bi-telephone me-1"></i>Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <section class="breadcrumb-section">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Цены</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h1>Цены на ремонтные услуги</h1>
+                    <p class="lead">Прозрачное ценообразование и качественный сервис в Новополоцке</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основное содержание -->
+    <main class="price-main container">
+        <!-- Предупреждение о ценах -->
+        <div class="price-alert alert alert-info">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-info-circle me-3 display-6"></i>
+                <div>
+                    <h5>Внимание!</h5>
+                    <p class="mb-0">Указанные цены являются ориентировочными. Точная стоимость рассчитывается после
+                        бесплатного выезда специалиста и составления сметы.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Табы с категориями услуг -->
+        <section class="price-tabs mb-5">
+            <ul class="nav nav-pills justify-content-center mb-4" id="priceTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="electrical-tab" data-bs-toggle="pill"
+                        data-bs-target="#electrical" type="button" role="tab">
+                        <i class="bi bi-lightning-charge me-2"></i>Электрика
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="plumbing-tab" data-bs-toggle="pill" data-bs-target="#plumbing"
+                        type="button" role="tab">
+                        <i class="bi bi-droplet me-2"></i>Сантехника
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="finishing-tab" data-bs-toggle="pill" data-bs-target="#finishing"
+                        type="button" role="tab">
+                        <i class="bi bi-brush me-2"></i>Отделочные работы
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="complex-tab" data-bs-toggle="pill" data-bs-target="#complex"
+                        type="button" role="tab">
+                        <i class="bi bi-house-gear me-2"></i>Комплексный ремонт
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="priceTabsContent">
+                <!-- Электрика -->
+                <div class="tab-pane fade show active" id="electrical" role="tabpanel">
+                    <div class="table-responsive">
+                        <table class="table table-hover price-table">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Услуга</th>
+                                    <th>Ед. изм.</th>
+                                    <th>Цена, руб.</th>
+                                    <th>Примечание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Установка розетки/выключателя</td>
+                                    <td>шт.</td>
+                                    <td>15-25</td>
+                                    <td>В зависимости от типа стены</td>
+                                </tr>
+                                <tr>
+                                    <td>Монтаж точки освещения</td>
+                                    <td>шт.</td>
+                                    <td>20-35</td>
+                                    <td>Люстра, светильник, бра</td>
+                                </tr>
+                                <tr>
+                                    <td>Прокладка кабеля</td>
+                                    <td>м.п.</td>
+                                    <td>8-15</td>
+                                    <td>Скрытая проводка</td>
+                                </tr>
+                                <tr>
+                                    <td>Установка электрощита</td>
+                                    <td>шт.</td>
+                                    <td>80-150</td>
+                                    <td>В зависимости от количества модулей</td>
+                                </tr>
+                                <tr>
+                                    <td>Замена автомата</td>
+                                    <td>шт.</td>
+                                    <td>10-20</td>
+                                    <td>Стоимость автомата отдельно</td>
+                                </tr>
+                                <tr>
+                                    <td>Монтаж теплого пола</td>
+                                    <td>м²</td>
+                                    <td>25-40</td>
+                                    <td>Электрический теплый пол</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Сантехника -->
+                <div class="tab-pane fade" id="plumbing" role="tabpanel">
+                    <div class="table-responsive">
+                        <table class="table table-hover price-table">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Услуга</th>
+                                    <th>Ед. изм.</th>
+                                    <th>Цена, руб.</th>
+                                    <th>Примечание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Установка раковины/умывальника</td>
+                                    <td>шт.</td>
+                                    <td>40-70</td>
+                                    <td>С подключением к канализации</td>
+                                </tr>
+                                <tr>
+                                    <td>Установка унитаза</td>
+                                    <td>шт.</td>
+                                    <td>60-100</td>
+                                    <td>С подключением к канализации</td>
+                                </tr>
+                                <tr>
+                                    <td>Установка ванны/душевой кабины</td>
+                                    <td>шт.</td>
+                                    <td>120-200</td>
+                                    <td>С подключением коммуникаций</td>
+                                </tr>
+                                <tr>
+                                    <td>Замена смесителя</td>
+                                    <td>шт.</td>
+                                    <td>25-40</td>
+                                    <td>В зависимости от сложности</td>
+                                </tr>
+                                <tr>
+                                    <td>Прочистка засора</td>
+                                    <td>шт.</td>
+                                    <td>30-60</td>
+                                    <td>Механическим или химическим способом</td>
+                                </tr>
+                                <tr>
+                                    <td>Монтаж труб водоснабжения</td>
+                                    <td>м.п.</td>
+                                    <td>15-25</td>
+                                    <td>Полипропилен, металлопластик</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Отделочные работы -->
+                <div class="tab-pane fade" id="finishing" role="tabpanel">
+                    <div class="table-responsive">
+                        <table class="table table-hover price-table">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Услуга</th>
+                                    <th>Ед. изм.</th>
+                                    <th>Цена, руб.</th>
+                                    <th>Примечание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Штукатурка стен</td>
+                                    <td>м²</td>
+                                    <td>15-25</td>
+                                    <td>Выравнивание по маякам</td>
+                                </tr>
+                                <tr>
+                                    <td>Шпаклевка стен</td>
+                                    <td>м²</td>
+                                    <td>12-20</td>
+                                    <td>Под покраску/обои</td>
+                                </tr>
+                                <tr>
+                                    <td>Покраска стен</td>
+                                    <td>м²</td>
+                                    <td>8-15</td>
+                                    <td>В 2 слоя с подготовкой</td>
+                                </tr>
+                                <tr>
+                                    <td>Поклейка обоев</td>
+                                    <td>м²</td>
+                                    <td>10-20</td>
+                                    <td>В зависимости от типа обоев</td>
+                                </tr>
+                                <tr>
+                                    <td>Укладка плитки</td>
+                                    <td>м²</td>
+                                    <td>25-40</td>
+                                    <td>Настенная/напольная</td>
+                                </tr>
+                                <tr>
+                                    <td>Укладка ламината</td>
+                                    <td>м²</td>
+                                    <td>12-20</td>
+                                    <td>С подложкой</td>
+                                </tr>
+                                <tr>
+                                    <td>Монтаж гипсокартона</td>
+                                    <td>м²</td>
+                                    <td>18-30</td>
+                                    <td>Сборка каркаса и обшивка</td>
+                                </tr>
+                                <tr>
+                                    <td>Установка натяжного потолка</td>
+                                    <td>м²</td>
+                                    <td>35-60</td>
+                                    <td>С установкой светильников</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Комплексный ремонт -->
+                <div class="tab-pane fade" id="complex" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-house display-4 text-primary mb-3"></i>
+                                    <h5>Косметический ремонт</h5>
+                                    <p class="price-amount">от 100 руб./м²</p>
+                                    <ul class="text-start">
+                                        <li>Демонтаж старых покрытий</li>
+                                        <li>Шпаклевка стен и потолка</li>
+                                        <li>Поклейка обоев/покраска</li>
+                                        <li>Замена напольного покрытия</li>
+                                        <li>Уборка после ремонта</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-building display-4 text-primary mb-3"></i>
+                                    <h5>Капитальный ремонт</h5>
+                                    <p class="price-amount">от 250 руб./м²</p>
+                                    <ul class="text-start">
+                                        <li>Полная перепланировка</li>
+                                        <li>Замена электропроводки</li>
+                                        <li>Замена сантехнических систем</li>
+                                        <li>Выравнивание всех поверхностей</li>
+                                        <li>Чистовая отделка под ключ</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Дополнительная информация -->
+        <section class="price-info bg-light py-5 rounded">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h3 class="mb-4">Что влияет на стоимость?</h3>
+                        <div class="info-item">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <span>Сложность и объем работ</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <span>Качество используемых материалов</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <span>Срочность выполнения</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <span>Особенности помещения</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h3 class="mb-4">Наши преимущества</h3>
+                        <div class="info-item">
+                            <i class="bi bi-star-fill text-warning me-2"></i>
+                            <span>Бесплатный выезд и расчет сметы</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-star-fill text-warning me-2"></i>
+                            <span>Гарантия на все виды работ</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-star-fill text-warning me-2"></i>
+                            <span>Опытные мастера с допусками</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-star-fill text-warning me-2"></i>
+                            <span>Честные цены без скрытых доплат</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Калькулятор -->
+        <section class="calculator-section py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="mb-4">Ориентировочный расчет стоимости</h2>
+                        <div class="calculator-card card">
+                            <div class="card-body">
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Тип помещения</label>
+                                        <select class="form-select" id="roomType">
+                                            <option value="1">Квартира</option>
+                                            <option value="1.2">Частный дом</option>
+                                            <option value="1.5">Офис</option>
+                                            <option value="0.8">Дача</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Площадь, м²</label>
+                                        <input type="number" class="form-control" id="area" value="50" min="10">
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Тип ремонта</label>
+                                        <select class="form-select" id="repairType">
+                                            <option value="100">Косметический</option>
+                                            <option value="250">Капитальный</option>
+                                            <option value="400">Евроремонт</option>
+                                            <option value="600">Дизайнерский</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Дополнительные работы</label>
+                                        <select class="form-select" id="additionalWorks">
+                                            <option value="0">Без дополнительных работ</option>
+                                            <option value="500">Электромонтажные работы</option>
+                                            <option value="800">Сантехнические работы</option>
+                                            <option value="1200">Полный комплекс</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-lg" onclick="calculatePrice()">Рассчитать
+                                    стоимость</button>
+                                <div class="result mt-4">
+                                    <h4>Примерная стоимость: <span id="totalPrice" class="text-primary">0</span> руб.
+                                    </h4>
+                                    <small class="text-muted">*Точная стоимость будет рассчитана после осмотра
+                                        помещения</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA секция -->
+        <section class="cta-section bg-primary text-white py-5 rounded">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="mb-4">Получите точный расчет</h2>
+                        <p class="lead mb-4">Оставьте заявку и наш специалист бесплатно приедет для составления точной
+                            сметы</p>
+                        <a href="#contact" class="btn btn-light btn-lg">Вызвать замерщика</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h4 class="mb-4">Свяжитесь с нами</h4>
+                    <p class="mb-4">г. Новополоцк, ул. Строителей, 15<br>Телефон: +375 (29) 123-45-67<br>Email:
+                        info@remontnovopolotsk.by</p>
+
+                    <h4 class="mb-4">Мы в социальных сетях</h4>
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-facebook me-2"></i>Facebook</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i class="bi bi-vimeo me-2"></i>VK</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-instagram me-2"></i>Instagram</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-telegram me-2"></i>Telegram</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-whatsapp me-2"></i>WhatsApp</a>
+                    </div>
+                    <p class="mt-4 mb-0">&copy; 2023 РемонтНовополоцк. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <div class="scroll-top">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/price.js"></script>
+</body>
+
+</html>

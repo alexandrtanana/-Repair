@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы - Ремонтные услуги в Новополоцке</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/reviews.css">
+</head>
+
+<body>
+    <!-- Навигация -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="https://img.icons8.com/dusk/64/000000/worker-male.png" alt="лого" class="me-2"
+                        style="width: 40px;">
+                    РемонтНовополоцк
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html"><i
+                                    class="bi bi-house me-1"></i>Главная</a></li>
+                        <li class="nav-item"><a class="nav-link" href="uslugi.html"><i
+                                    class="bi bi-tools me-1"></i>Услуги</a></li>
+                        <li class="nav-item"><a class="nav-link" href="work.html"><i class="bi bi-images me-1"></i>Наши
+                                работы</a></li>
+                        <li class="nav-item"><a class="nav-link" href="price.html"><i
+                                    class="bi bi-currency-dollar me-1"></i>Цены</a></li>
+                        <li class="nav-item"><a class="nav-link" href="information.html"><i class="bi bi-person me-1"></i>О нас</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link active" href="#"><i
+                                    class="bi bi-chat-dots me-1"></i>Отзывы</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contacts.html"><i
+                                    class="bi bi-telephone me-1"></i>Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Заголовок страницы -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h1 class="animate__animated animate__fadeInDown">Отзывы наших клиентов</h1>
+                    <p class="lead animate__animated animate__fadeInUp">Узнайте, что говорят о нашей работе довольные
+                        клиенты. Ваше мнение очень важно для нас!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main container py-5">
+        <!-- Форма добавления отзыва -->
+        <section class="review-form mb-5 fade-in">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Оставить отзыв</h3>
+                </div>
+                <div class="card-body">
+                    <form id="addReviewForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Ваше имя</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="serviceType" class="form-label">Тип услуги</label>
+                            <select class="form-select" id="serviceType">
+                                <option value="">Выберите услугу</option>
+                                <option value="electrical">Электромонтажные работы</option>
+                                <option value="plumbing">Сантехнические работы</option>
+                                <option value="finishing">Отделочные работы</option>
+                                <option value="complex">Комплексный ремонт</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="rating" class="form-label">Оценка</label>
+                            <div class="rating-input">
+                                <div class="stars">
+                                    <i class="bi bi-star" data-value="1"></i>
+                                    <i class="bi bi-star" data-value="2"></i>
+                                    <i class="bi bi-star" data-value="3"></i>
+                                    <i class="bi bi-star" data-value="4"></i>
+                                    <i class="bi bi-star" data-value="5"></i>
+                                </div>
+                                <input type="hidden" id="rating" name="rating" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reviewText" class="form-label">Текст отзыва</label>
+                            <textarea class="form-control" id="reviewText" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Список отзывов -->
+        <section class="reviews-list">
+            <h2 class="text-center mb-5 fade-in">Отзывы о нашей работе</h2>
+            
+            <div class="review-filters mb-4 fade-in">
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label for="sortSelect" class="form-label me-2">Сортировать по:</label>
+                        <select class="form-select w-auto d-inline-block" id="sortSelect">
+                            <option value="newest">Сначала новые</option>
+                            <option value="oldest">Сначала старые</option>
+                            <option value="highest">Высокий рейтинг</option>
+                            <option value="lowest">Низкий рейтинг</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all">Все</button>
+                            <button type="button" class="btn btn-outline-primary filter-btn" data-filter="5">5 звезд</button>
+                            <button type="button" class="btn btn-outline-primary filter-btn" data-filter="4">4+ звезды</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="reviewsContainer" class="row">
+                <!-- Отзывы в HTML -->
+                <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-15" data-service="electrical">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Андрей Иванов" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Андрей Иванов</div>
+                                    <div class="review-date">15 ноября 2023</div>
+                                    <div class="review-service">Электромонтажные работы</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Заказывал ремонт ванной комнаты. Сделали все качественно и в срок. Цена соответствует результату. Рекомендую! Мастера профессиональные, аккуратные, убрали после себя. Буду обращаться еще.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-12" data-service="complex">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ольга Петрова" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Ольга Петрова</div>
+                                    <div class="review-date">12 ноября 2023</div>
+                                    <div class="review-service">Комплексный ремонт</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Делали комплексный ремонт в двухкомнатной квартире. Очень довольна результатом. Все работы выполнены аккуратно и профессионально. Особенно хочу отметить качество отделочных работ - стены идеально ровные, поклейка обоев безупречная.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-12" data-service="complex">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ольга Петрова" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Ольга Петрова</div>
+                                    <div class="review-date">12 ноября 2023</div>
+                                    <div class="review-service">Комплексный ремонт</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Делали комплексный ремонт в двухкомнатной квартире. Очень довольна результатом. Все работы выполнены аккуратно и профессионально. Особенно хочу отметить качество отделочных работ - стены идеально ровные, поклейка обоев безупречная.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-12" data-service="complex">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ольга Петрова" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Ольга Петрова</div>
+                                    <div class="review-date">12 ноября 2023</div>
+                                    <div class="review-service">Комплексный ремонт</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Делали комплексный ремонт в двухкомнатной квартире. Очень довольна результатом. Все работы выполнены аккуратно и профессионально. Особенно хочу отметить качество отделочных работ - стены идеально ровные, поклейка обоев безупречная.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-12" data-service="complex">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ольга Петрова" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Ольга Петрова</div>
+                                    <div class="review-date">12 ноября 2023</div>
+                                    <div class="review-service">Комплексный ремонт</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Делали комплексный ремонт в двухкомнатной квартире. Очень довольна результатом. Все работы выполнены аккуратно и профессионально. Особенно хочу отметить качество отделочных работ - стены идеально ровные, поклейка обоев безупречная.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-12" data-service="complex">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ольга Петрова" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Ольга Петрова</div>
+                                    <div class="review-date">12 ноября 2023</div>
+                                    <div class="review-service">Комплексный ремонт</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Делали комплексный ремонт в двухкомнатной квартире. Очень довольна результатом. Все работы выполнены аккуратно и профессионально. Особенно хочу отметить качество отделочных работ - стены идеально ровные, поклейка обоев безупречная.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                  <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-15" data-service="electrical">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Андрей Иванов" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Андрей Иванов</div>
+                                    <div class="review-date">15 ноября 2023</div>
+                                    <div class="review-service">Электромонтажные работы</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Заказывал ремонт ванной комнаты. Сделали все качественно и в срок. Цена соответствует результату. Рекомендую! Мастера профессиональные, аккуратные, убрали после себя. Буду обращаться еще.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                  <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-15" data-service="electrical">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Андрей Иванов" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Андрей Иванов</div>
+                                    <div class="review-date">15 ноября 2023</div>
+                                    <div class="review-service">Электромонтажные работы</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Заказывал ремонт ванной комнаты. Сделали все качественно и в срок. Цена соответствует результату. Рекомендую! Мастера профессиональные, аккуратные, убрали после себя. Буду обращаться еще.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-12" data-service="complex">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ольга Петрова" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Ольга Петрова</div>
+                                    <div class="review-date">12 ноября 2023</div>
+                                    <div class="review-service">Комплексный ремонт</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Делали комплексный ремонт в двухкомнатной квартире. Очень довольна результатом. Все работы выполнены аккуратно и профессионально. Особенно хочу отметить качество отделочных работ - стены идеально ровные, поклейка обоев безупречная.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-12" data-service="complex">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ольга Петрова" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Ольга Петрова</div>
+                                    <div class="review-date">12 ноября 2023</div>
+                                    <div class="review-service">Комплексный ремонт</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Делали комплексный ремонт в двухкомнатной квартире. Очень довольна результатом. Все работы выполнены аккуратно и профессионально. Особенно хочу отметить качество отделочных работ - стены идеально ровные, поклейка обоев безупречная.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                  <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-15" data-service="electrical">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Андрей Иванов" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Андрей Иванов</div>
+                                    <div class="review-date">15 ноября 2023</div>
+                                    <div class="review-service">Электромонтажные работы</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Заказывал ремонт ванной комнаты. Сделали все качественно и в срок. Цена соответствует результату. Рекомендую! Мастера профессиональные, аккуратные, убрали после себя. Буду обращаться еще.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 review-item" data-rating="5" data-date="2023-11-12" data-service="complex">
+                    <div class="review-card card h-100">
+                        <div class="card-body">
+                            <div class="review-header">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ольга Петрова" class="review-avatar">
+                                <div class="review-meta">
+                                    <div class="review-author">Ольга Петрова</div>
+                                    <div class="review-date">12 ноября 2023</div>
+                                    <div class="review-service">Комплексный ремонт</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="review-text">
+                                Делали комплексный ремонт в двухкомнатной квартире. Очень довольна результатом. Все работы выполнены аккуратно и профессионально. Особенно хочу отметить качество отделочных работ - стены идеально ровные, поклейка обоев безупречная.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Добавьте остальные отзывы аналогичным образом -->
+                <!-- Всего 12 отзывов как в исходном массиве данных -->
+
+            </div>
+
+            <!-- Пагинация -->
+            <nav aria-label="Навигация по страницам отзывов" class="mt-5">
+                <ul class="pagination justify-content-center" id="pagination">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Назад</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Вперед</a>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h4 class="mb-4">Свяжитесь с нами</h4>
+                    <p class="mb-4">г. Новополоцк, ул. Строителей, 15<br>Телефон: +375 (29) 123-45-67<br>Email:
+                        info@remontnovopolotsk.by</p>
+
+                    <h4 class="mb-4">Мы в социальных сетях</h4>
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-facebook me-2"></i>Facebook</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i class="bi bi-vimeo me-2"></i>VK</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-instagram me-2"></i>Instagram</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-telegram me-2"></i>Telegram</a>
+                        <a href="#" class="btn btn-outline-light rounded-pill"><i
+                                class="bi bi-whatsapp me-2"></i>WhatsApp</a>
+                    </div>
+                    <p class="mt-4 mb-0">&copy; 2023 РемонтНовополоцк. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <div class="scroll-top">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/reviews.js"></script>
+</body>
+
+</html>

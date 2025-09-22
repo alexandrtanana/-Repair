@@ -1,0 +1,194 @@
+/* Стили для страницы "Цены" */
+.breadcrumb-section {
+    padding: 100px 0 20px;
+    background-color: #f8f9fa;
+}
+
+.page-header {
+    padding: 40px 0;
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    text-align: center;
+}
+
+.page-header h1 {
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.price-alert {
+    border-left: 4px solid #17a2b8;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.price-tabs {
+    padding: 40px 0;
+}
+
+.nav-pills .nav-link {
+    padding: 12px 24px;
+    margin: 0 5px;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid #3498db;
+}
+
+.nav-pills .nav-link.active {
+    background-color: #3498db;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.nav-pills .nav-link:not(.active):hover {
+    background-color: #f8f9fa;
+    color: #3498db;
+}
+
+.price-table {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.price-table thead th {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 15px;
+    font-weight: 600;
+}
+
+.price-table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.price-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.price-table td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+.price-amount {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #3498db;
+    margin: 15px 0;
+}
+
+.info-item {
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+.info-item:not(:last-child) {
+    border-bottom: 1px solid #dee2e6;
+}
+
+.calculator-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.calculator-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.calculator-card .form-label {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.calculator-card .form-select,
+.calculator-card .form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px;
+    transition: all 0.3s ease;
+}
+
+.calculator-card .form-select:focus,
+.calculator-card .form-control:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.result {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #3498db;
+}
+
+.cta-section {
+    margin: 60px 0;
+}
+
+/* Анимации */
+.price-table tbody tr,
+.calculator-card,
+.info-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+.price-table tbody tr.visible,
+.calculator-card.visible,
+.info-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .breadcrumb-section {
+        padding: 80px 0 15px;
+    }
+    
+    .nav-pills .nav-link {
+        margin: 5px;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .price-table {
+        font-size: 0.9rem;
+    }
+    
+    .price-table th,
+    .price-table td {
+        padding: 10px;
+    }
+    
+    .calculator-card {
+        margin: 0 -15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .nav-pills {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .nav-pills .nav-link {
+        width: 100%;
+        margin: 2px 0;
+    }
+    
+    .price-table {
+        font-size: 0.8rem;
+    }
+    
+    .info-item {
+        font-size: 0.9rem;
+    }
+}
